@@ -9,18 +9,18 @@ import java.util.*;
 
 public class Client {
     public static void main(String[] args){
-        EmailService emailService = new EmailService();
-        SMSService sm = new SMSService();
-        WhatsappNotification wp = new WhatsappNotification();
-
-        List<NotificationSender> notificationSenders = List.of(emailService, sm, wp);
+        NotificationSender es = new EmailService();
+        NotificationSender sm = new SMSService();
+        NotificationSender wp = new WhatsappNotification();
 
         NotificationService ns = new NotificationService();
 
-        for(NotificationSender n: notificationSenders){
-            ns.setService(n);
-            ns.notifyUser();
-        }
+        ns.setService(es);
+        ns.notifyUser();
+
+
+
+
 
     }
 }
